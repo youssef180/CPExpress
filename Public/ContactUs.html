@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Contact Us | KWIKA</title>
+		<style>
+			/* --- CSS Reset & Variables (Matching Home Page) --- */
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			:root {
+				--accent: #00ffcc; /* Cyber Green */
+				--bg: #080808;
+				--card: #121212;
+				--text: #ffffff;
+				--input-bg: #1a1a1a;
+			}
+
+			body {
+				font-family: "Helvetica Neue", Arial, sans-serif;
+				background-color: var(--bg);
+				color: var(--text);
+				line-height: 1.6;
+			}
+
+			/* --- Navigation (Your Structure) --- */
+			nav {
+				padding: 20px 5%;
+				background: rgba(0, 0, 0, 0.9);
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				border-bottom: 1px solid #222;
+			}
+
+			nav ul {
+				display: flex;
+				list-style: none;
+			}
+
+			nav ul a {
+				text-decoration: none;
+				color: #888;
+				transition: 0.3s;
+			}
+
+			nav ul li {
+				padding: 0 15px;
+				font-weight: 600;
+				text-transform: uppercase;
+				font-size: 0.85rem;
+				letter-spacing: 1px;
+			}
+
+			nav ul a:hover {
+				color: var(--accent);
+			}
+
+			h1.logo-text {
+				font-size: 1.5rem;
+				letter-spacing: 4px;
+				color: var(--text);
+			}
+
+			/* --- Contact Hero --- */
+			.contact-header {
+				padding: 100px 5% 50px;
+				text-align: center;
+				background: linear-gradient(to bottom, #000, var(--bg));
+			}
+
+			.contact-header h2 {
+				font-size: 3rem;
+				font-style: italic;
+				text-transform: uppercase;
+			}
+
+			.contact-header p {
+				color: var(--accent);
+				letter-spacing: 2px;
+			}
+
+			/* --- Form Section --- */
+			.container {
+				max-width: 800px;
+				margin: 0 auto 100px;
+				padding: 40px;
+				background: var(--card);
+				border-radius: 8px;
+				border: 1px solid #222;
+			}
+
+			.contact-form {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 20px;
+			}
+
+			.full-width {
+				grid-column: span 2;
+			}
+
+			.form-group label {
+				display: block;
+				margin-bottom: 8px;
+				font-size: 0.8rem;
+				text-transform: uppercase;
+				color: #888;
+			}
+
+			.form-group input,
+			.form-group textarea {
+				width: 100%;
+				padding: 15px;
+				background: var(--input-bg);
+				border: 1px solid #333;
+				color: white;
+				border-radius: 4px;
+				outline: none;
+				transition: border-color 0.3s;
+			}
+
+			.form-group input:focus,
+			.form-group textarea:focus {
+				border-color: var(--accent);
+			}
+
+			.submit-btn {
+				grid-column: span 2;
+				background: var(--accent);
+				color: black;
+				border: none;
+				padding: 18px;
+				font-weight: bold;
+				text-transform: uppercase;
+				letter-spacing: 1px;
+				cursor: pointer;
+				transition: 0.3s;
+				margin-top: 10px;
+			}
+
+			.submit-btn:hover {
+				background: #ffffff;
+				transform: scale(1.01);
+			}
+
+			/* --- Footer --- */
+			footer {
+				background: #000;
+				padding: 50px 5%;
+				text-align: center;
+				border-top: 1px solid #1a1a1a;
+			}
+
+			.footer-content p {
+				color: #555;
+				margin-top: 20px;
+				font-size: 0.8rem;
+			}
+
+			/* Responsive */
+			@media (max-width: 600px) {
+				.contact-form {
+					grid-template-columns: 1fr;
+				}
+				.full-width,
+				.submit-btn {
+					grid-column: span 1;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<nav>
+			<h1 class="logo-text">KWIKA</h1>
+			<ul>
+				<a href="/"><li>Home Page</li></a>
+				<a href="/Services"><li>Our Services</li></a>
+				<a href="/Contact"><li>Contact us</li></a>
+			</ul>
+		</nav>
+
+		<div class="contact-header">
+			<p>HAVE A QUESTION?</p>
+			<h2>GET IN THE GAME</h2>
+		</div>
+
+		<div class="container">
+			<form class="contact-form">
+				<div class="form-group">
+					<label>First Name</label>
+					<input type="text" placeholder="John" required />
+				</div>
+				<div class="form-group">
+					<label>Last Name</label>
+					<input type="text" placeholder="Doe" required />
+				</div>
+				<div class="form-group full-width">
+					<label>Email Address</label>
+					<input type="email" placeholder="john@kwika.com" required />
+				</div>
+				<div class="form-group full-width">
+					<label>Subject</label>
+					<input type="text" placeholder="Order Inquiry" />
+				</div>
+				<div class="form-group full-width">
+					<label>Message</label>
+					<textarea rows="6" placeholder="How can we help you?"></textarea>
+				</div>
+				<button type="submit" class="submit-btn">Send Message</button>
+			</form>
+		</div>
+
+		<footer>
+			<h2 class="logo-text">KWIKA</h2>
+			<div class="footer-content">
+				<p>Premium sports equipment for those who move fast.</p>
+				<p>&copy; 2026 KWIKA Sports. All Rights Reserved.</p>
+			</div>
+		</footer>
+	</body>
+</html>

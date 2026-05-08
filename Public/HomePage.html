@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>WAHCHY | High Performance Gear</title>
+		<style>
+			/* --- WAHCHY Core Theme Variables --- */
+			:root {
+				--accent: #00ffcc; /* Cyber Green */
+				--bg: #080808; /* Deeper Black */
+				--card: #121212;
+				--text: #ffffff;
+			}
+
+			/* General Styles */
+			body {
+				margin: 0;
+				font-family: "Helvetica Neue", Arial, sans-serif;
+				background-color: var(--bg);
+				color: var(--text);
+				line-height: 1.6;
+			}
+
+			/* Navigation */
+			nav {
+				background: #000;
+				padding: 1rem 5%;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				position: sticky;
+				top: 0;
+				z-index: 1000;
+				border-bottom: 1px solid #1a1a1a;
+			}
+
+			.logo {
+				font-size: 1.8rem;
+				font-weight: 900;
+				color: var(--accent);
+				text-transform: uppercase;
+				letter-spacing: -1px;
+				font-style: italic; /* Speed aesthetic */
+			}
+
+			nav ul {
+				list-style: none;
+				display: flex;
+				margin: 0;
+				padding: 0;
+			}
+
+			nav ul li {
+				margin-left: 20px;
+			}
+
+			nav ul li a {
+				color: #888;
+				text-decoration: none;
+				font-weight: 600;
+				text-transform: uppercase;
+				font-size: 0.85rem;
+				transition: color 0.3s;
+			}
+
+			nav ul li a:hover {
+				color: var(--accent);
+			}
+
+			/* Hero Section */
+			.hero {
+				height: 80vh;
+				background:
+					linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+					url("https://images.unsplash.com/photo-1530549387634-e797ca99622d?auto=format&fit=crop&q=80&w=1600");
+				background-size: cover;
+				background-position: center;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+				padding: 0 20px;
+			}
+
+			.hero h1 {
+				font-size: clamp(3rem, 8vw, 5rem);
+				margin-bottom: 10px;
+				text-transform: uppercase;
+				font-style: italic;
+				line-height: 1;
+			}
+
+			.hero p {
+				font-size: 1.1rem;
+				max-width: 600px;
+				margin-bottom: 25px;
+				color: #ccc;
+			}
+
+			.cta-btn {
+				background: var(--accent);
+				color: black; /* High contrast */
+				padding: 15px 40px;
+				text-decoration: none;
+				font-weight: 800;
+				text-transform: uppercase;
+				border-radius: 0; /* Sharp corners for WAHCHY */
+				transition: all 0.3s;
+			}
+
+			.cta-btn:hover {
+				background: #fff;
+				transform: skewX(-10deg); /* Aggressive hover effect */
+			}
+
+			/* Carousel Simulator */
+			.carousel-container {
+				padding: 80px 5%;
+				text-align: left; /* Shifted to left for modern look */
+			}
+
+			.carousel-container h2 {
+				text-transform: uppercase;
+				font-style: italic;
+				border-left: 4px solid var(--accent);
+				padding-left: 15px;
+				margin-bottom: 30px;
+			}
+
+			.carousel-track {
+				display: flex;
+				overflow-x: auto;
+				gap: 20px;
+				padding: 20px 0;
+				scroll-snap-type: x mandatory;
+				scrollbar-width: thin;
+				scrollbar-color: var(--accent) #222;
+			}
+
+			.product-card {
+				min-width: 280px;
+				background: var(--card);
+				scroll-snap-align: start;
+				border-radius: 4px;
+				overflow: hidden;
+				border: 1px solid #222;
+				transition: 0.3s;
+			}
+
+			.product-card:hover {
+				border-color: var(--accent);
+			}
+
+			.product-card img {
+				width: 100%;
+				height: 320px;
+				object-fit: cover;
+				filter: grayscale(30%);
+				transition: 0.5s;
+			}
+
+			.product-card:hover img {
+				filter: grayscale(0%);
+			}
+
+			.product-info {
+				padding: 20px;
+			}
+
+			.product-info h3 {
+				margin: 0;
+				font-size: 1.1rem;
+				text-transform: uppercase;
+			}
+
+			.product-info p {
+				color: var(--accent);
+				font-weight: bold;
+				margin-top: 5px;
+			}
+
+			/* Footer */
+			footer {
+				background: #000;
+				padding: 60px 5%;
+				text-align: center;
+				border-top: 1px solid #1a1a1a;
+			}
+
+			.footer-links {
+				margin-bottom: 25px;
+			}
+
+			.footer-links a {
+				color: #555;
+				margin: 0 15px;
+				text-decoration: none;
+				font-size: 0.8rem;
+				text-transform: uppercase;
+			}
+
+			.footer-links a:hover {
+				color: var(--accent);
+			}
+
+			footer p {
+				font-size: 0.75rem;
+				color: #333;
+				text-transform: uppercase;
+				letter-spacing: 1px;
+			}
+		</style>
+	</head>
+	<body>
+		<nav>
+			<div class="logo">WAHCHY</div>
+			<ul>
+				<li><a href="/">Home Page</a></li>
+				<li><a href="/Services">Our Services</a></li>
+				<li><a href="/Contact">Contact us</a></li>
+			</ul>
+		</nav>
+
+		<header class="hero">
+			<h1>FASTER. HARDER.</h1>
+			<p>
+				Engineered for speed. Built for durability. WAHCHY brings the next
+				generation of performance gear to the modern athlete.
+			</p>
+			<a href="#shop" class="cta-btn">View Gear</a>
+		</header>
+
+		<section class="carousel-container" id="shop">
+			<h2>New Arrivals</h2>
+			<div class="carousel-track">
+				<div class="product-card">
+					<img
+						src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=500"
+						alt="Shoes"
+					/>
+					<div class="product-info">
+						<h3>Vortex Runner</h3>
+						<p>$159.00</p>
+					</div>
+				</div>
+				<div class="product-card">
+					<img
+						src="https://images.unsplash.com/photo-1629339837617-7069ce9e7f6b?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+						alt="Watch"
+					/>
+					<div class="product-info">
+						<h3>Pulse Tracker</h3>
+						<p>$89.00</p>
+					</div>
+				</div>
+				<div class="product-card">
+					<img
+						src="https://images.unsplash.com/photo-1615387001090-ad682d237e07?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+						alt="Apparel"
+					/>
+					<div class="product-info">
+						<h3>Aero Jersey</h3>
+						<p>$45.00</p>
+					</div>
+				</div>
+				<div class="product-card">
+					<img
+						src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&q=80&w=500"
+						alt="Bag"
+					/>
+					<div class="product-info">
+						<h3>Swift Pack</h3>
+						<p>$75.00</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<footer>
+			<div class="logo" style="margin-bottom: 15px">WAHCHY</div>
+			<div class="footer-links">
+				<a href="#">Privacy</a>
+				<a href="#">Terms</a>
+				<a href="#">Support</a>
+			</div>
+			<p>&copy; 2026 WAHCHY Performance Inc. All Rights Reserved.</p>
+		</footer>
+	</body>
+</html>
